@@ -1,0 +1,10 @@
+# Задание 3. Целевая архитектура данных и аналитическая платформа
+
+Коротко о решении:
+
+- **Целевая архитектура** ([target-data-architecture.md](target-data-architecture.md), диаграмма — [diagrams/target-data-architecture.md](diagrams/target-data-architecture.md)). Операционные системы FinUnion, MDM (клиенты и справочники), Integration Layer (ESB/API + Kafka + CDC), аналитическая платформа из DWH и Lakehouse, Airflow, dbt, тесты качества, DataHub, единая BI. Графовая БД и OpenSearch — для отдельных задач. OLTP и OLAP разделены: аналитика забирает данные только через CDC и выгрузки.
+- **Варианты** ([architecture-options.md](architecture-options.md)). Сравнил DWH на PostgreSQL, Data Lakehouse и Data Mesh. Выбрал гибрид: DWH для отчётности, Lakehouse для истории и событий, элементы Data Mesh в виде data-продуктов с владельцами. Объяснил, почему не только DWH, не только Lakehouse, не полный Mesh и не облако.
+- **DWH и Lakehouse** ([dwh-lakehouse.md](dwh-lakehouse.md)). Через 3 месяца — DWH на PostgreSQL, Lakehouse ещё не строим. Через 12 месяцев — MPP DWH на базе PostgreSQL (Greenplum / Arenadata DB) + S3, Iceberg, Trino, Spark. Расписано, какие данные где, роль Iceberg и Trino и ограничения подхода.
+- **Пайплайны** ([data-pipelines.md](data-pipelines.md)). Шесть пайплайнов, включая простой пайплайн остатков для DWH на PostgreSQL через 3 месяца (Airflow + dbt + сверка с оборотной ведомостью). Два сценария больших данных: история карточных операций двух банков и архивы выводимых систем RB.
+- **Аналитическая модель** ([analytical-model.md](analytical-model.md), диаграмма — [diagrams/star-schema-transactions.md](diagrams/star-schema-transactions.md)). «Звезда» для операций: `fact_transactions` и 11 измерений, включая `dim_source_bank` для переходного периода и SCD2 по клиенту.
+- **Data-продукты** ([data-products.md](data-products.md)). Customer 360, «Счета и остатки», «Карточные операции», «Кредитный портфель», «Обращения клиентов». Для каждого — домен BIAN, владелец, потребители, порт доступа и SLA.

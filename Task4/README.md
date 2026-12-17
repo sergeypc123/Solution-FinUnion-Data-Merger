@@ -1,0 +1,9 @@
+# Задание 4. План миграции, cutover и технологическая дорожная карта
+
+Коротко о решении:
+
+- **Целевой результат** ([migration-target-state.md](migration-target-state.md)). Что остаётся, что выводится, какие данные переносятся, какие потоки переключаются, и 11 проверяемых критериев завершения. Через 12 месяцев RB CRM, RB Loans, RB DWH, RB BI, FU DWH и FU Data Lake выведены. RB Core и RB Cards в процессе вывода по утверждённому плану: новые продукты в них не открываются, действующие переносятся волнами.
+- **План миграции** ([migration-plan.md](migration-plan.md), диаграмма — [diagrams/migration-roadmap.md](diagrams/migration-roadmap.md)). Восемь этапов: data discovery → MDM и единый ID → единая управленческая отчётность (контрольная точка 3 месяцев) → Lakehouse и MPP DWH → миграция клиентов и CRM → регуляторная отчётность → миграция кредитов, счетов и карт → архивирование и вывод legacy. У каждого этапа есть результат и критерий перехода.
+- **Cutover** ([cutover-plan.md](cutover-plan.md), диаграмма — [diagrams/cutover-customer-data.md](diagrams/cutover-customer-data.md)). Домен «Клиентские данные»: переход сотрудников RB с RB CRM на FU CRM и MDM в централизованный режим. Окно на выходных, клиентские сервисы не останавливаются. Расписаны подготовка, freeze (с исключением для отзыва согласий), финальная выгрузка, загрузка, сверка, переключение, фолбэк с обратным переносом изменений и точкой невозврата 72 часа, мониторинг.
+- **Риски** ([migration-risks.md](migration-risks.md)). 15 рисков с влиянием, вероятностью и мерами.
+- **Технологический радар** ([tech-roadmap.md](tech-roadmap.md), диаграммы — [diagrams/tech-radar.md](diagrams/tech-radar.md) и [diagrams/tech-timeline.md](diagrams/tech-timeline.md)). Adopt / Trial / Assess / Hold с объяснением, плюс график внедрения по кварталам.
